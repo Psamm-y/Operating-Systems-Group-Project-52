@@ -164,3 +164,74 @@ class UserProcess:
             print(f"[User] Error: {response.get('message', 'Unknown error')}")
         
         return response
+    
+    def run_interactive_cli(self):
+        """
+        Run an interactive CLI menu for the user to send requests to the kernel
+        """
+        print("\n" + "="*70)
+        print("  HYBRID KERNEL SIMULATION - INTERACTIVE MODE")
+        print("="*70)
+        
+        while True:
+            print("\n" + "-"*70)
+            print("MENU:")
+            print("  1. List files")
+            print("  2. Read file")
+            print("  3. Write file")
+            print("  4. Device status")
+            print("  5. Read device")
+            print("  6. Exit")
+            print("-"*70)
+            
+            choice = input("\nEnter your choice (1-6): ").strip()
+            
+            if choice == "1":
+                # List files
+                self.list_files()
+                
+            elif choice == "2":
+                # Read file
+                filename = input("Enter filename to read: ").strip()
+                if filename:
+                    self.read_file(filename)
+                else:
+                    print("[User] Error: Filename cannot be empty")
+                    
+            elif choice == "3":
+                # Write file
+                filename = input("Enter filename to write: ").strip()
+                if not filename:
+                    print("[User] Error: Filename cannot be empty")
+                    continue
+                content = input("Enter content to write: ").strip()
+                if not content:
+                    print("[User] Error: Content cannot be empty")
+                    continue
+                self.write_file(filename, content)
+                
+            elif choice == "4":
+                # Device status
+                device_name = input("Enter device name (or press Enter for all devices): ").strip()
+                if device_name:
+                    self.check_device_status(device_name)
+                else:
+                    self.check_device_status()
+                    
+            elif choice == "5":
+                # Read device
+                device_name = input("Enter device name to read: ").strip()
+                if device_name:
+                    self.read_device(device_name)
+                else:
+                    print("[User] Error: Device name cannot be empty")
+                    
+            elif choice == "6":
+                # Exit
+                print("\n[User] Exiting interactive mode...")
+                print("="*70)
+                break
+                
+            else:
+                print(f"[User] Invalid choice: {choice}. Please enter a number between 1 and 6.")
+

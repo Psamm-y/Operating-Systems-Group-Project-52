@@ -44,9 +44,11 @@ hybrid-kernel-simulation/
 │   ├── __init__.py
 │   └── user_process.py    # Simulated user process
 │
-├── main.py                # Entry point - runs the simulation
+├── app.py                 # Streamlit web interface (NEW)
+├── main.py                # CLI entry point
+├── requirements.txt       # Python dependencies (NEW)
 ├── README.md              # This file
-└── ProjectDoc.md          # Development instructions
+└── DEPLOYMENT.md          # Web deployment guide (NEW)
 ```
 
 ## How to Run
@@ -62,12 +64,75 @@ hybrid-kernel-simulation/
    cd hybrid-kernel-simulation
    ```
 
-2. Run the simulation:
-   ```bash
-   python main.py
-   ```
+## Running Options
 
-3. Observe the output showing the complete request/response flow
+### Option 1: Web Interface (Recommended)
+
+Run the **browser-based Streamlit interface** for a visual experience:
+
+```bash
+streamlit run app.py
+```
+
+Then open your browser to `http://localhost:8501`
+
+**Features:**
+- 🖥️ Visual interface with buttons and forms
+- 📊 Real-time system status and IPC message count
+- 📜 Complete logs viewer showing kernel/IPC/service flow
+- 🎨 Organized tabs for file operations and device operations
+- 🔄 Reset system functionality
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for cloud deployment instructions (Streamlit Cloud, Render).
+
+### Option 2: Interactive CLI
+
+Run the **command-line interactive menu**:
+
+```bash
+python main.py
+```
+
+3. **Interact with the menu** - Choose from the following options:
+   - **1. List files** - Display all available files
+   - **2. Read file** - Read content from a specific file
+   - **3. Write file** - Create or update a file
+   - **4. Device status** - Check device status (all or specific)
+   - **5. Read device** - Read data from a device
+   - **6. Exit** - Exit the simulation
+
+## Interactive CLI Menu
+
+The simulation now features an **interactive menu-driven interface** that allows you to send live requests to the kernel:
+
+```
+MENU:
+  1. List files
+  2. Read file
+  3. Write file
+  4. Device status
+  5. Read device
+  6. Exit
+
+Enter your choice (1-6):
+```
+
+### Example Interaction
+
+```
+Enter your choice (1-6): 1
+[User] Requesting file list
+[Kernel] Received request
+[IPC] Message #1: Kernel -> FILEService
+[FileService] Processing LIST request
+[User] Available files: readme.txt, data.txt, config.txt
+
+Enter your choice (1-6): 2
+Enter filename to read: readme.txt
+[User] Requesting to read file: readme.txt
+[Kernel] Routing request to FILE service
+[User] File content: Welcome to the Hybrid Kernel Simulation!
+```
 
 ## Expected Output
 
@@ -78,17 +143,20 @@ The simulation will display:
    - Kernel initialization
    - Service registration
 
-2. **Request Flow Demonstration**
-   - File system operations (list, read, write)
-   - Device driver operations (read, status check)
+2. **Interactive Menu**
+   - User-driven request flow
+   - Live file system operations (list, read, write)
+   - Live device driver operations (read, status check)
    - Complete message flow for each request
 
-3. **Summary Statistics**
+3. **Summary Statistics** (on exit)
    - Total IPC messages exchanged
    - Services utilized
    - Architecture features demonstrated
 
-### Sample Output Flow
+### Sample Message Flow
+
+When you select an option from the interactive menu, you'll see the complete message flow:
 
 ```
 [User] Sending request
