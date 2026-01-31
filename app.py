@@ -250,10 +250,10 @@ def main():
         
         This simulation demonstrates a **hybrid kernel operating system** where:
         
-        - 🎯 **Kernel** coordinates requests but doesn't implement service logic
-        - 📨 **IPC (Message Bus)** handles all communication between components
-        - 🔧 **Services** (File Service, Driver Service) run independently in user space
-        - 🔄 **Message-based communication** ensures modularity and separation
+        - **Kernel** coordinates requests but doesn't implement service logic
+        - **IPC (Message Bus)** handles all communication between components
+        - **Services** (File Service, Driver Service) run independently in user space
+        - **Message-based communication** ensures modularity and separation
         
         ### How It Works
         
@@ -266,10 +266,10 @@ def main():
         
         ### Architecture Benefits
         
-        - ✅ **Modularity**: Services are independent and replaceable
-        - ✅ **Separation of Concerns**: Kernel coordinates, services execute
-        - ✅ **Scalability**: Easy to add new services without modifying kernel
-        - ✅ **Visibility**: All IPC messages are logged and traceable
+        - **Modularity**: Services are independent and replaceable
+        - **Separation of Concerns**: Kernel coordinates, services execute
+        - **Scalability**: Easy to add new services without modifying kernel
+        - **Visibility**: All IPC messages are logged and traceable
         
         ### Components
         
@@ -280,8 +280,14 @@ def main():
         
         ---
         
-        **Group 52** - Operating Systems Course  
+        **DCIT 303 - Group 52**   
         Hybrid Kernel Operating System Simulation Project
+        - Samuel Ampadu
+        - Musharafa Moro
+        - Amoah 
+        - Asante Joel
+        - Matin
+        - Fauziya
         """)
 
 
