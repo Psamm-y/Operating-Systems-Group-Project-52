@@ -44,9 +44,11 @@ hybrid-kernel-simulation/
 │   ├── __init__.py
 │   └── user_process.py    # Simulated user process
 │
-├── main.py                # Entry point - runs the simulation
+├── app.py                 # Streamlit web interface (NEW)
+├── main.py                # CLI entry point
+├── requirements.txt       # Python dependencies (NEW)
 ├── README.md              # This file
-└── ProjectDoc.md          # Development instructions
+└── DEPLOYMENT.md          # Web deployment guide (NEW)
 ```
 
 ## How to Run
@@ -62,10 +64,34 @@ hybrid-kernel-simulation/
    cd hybrid-kernel-simulation
    ```
 
-2. Run the simulation:
-   ```bash
-   python main.py
-   ```
+## Running Options
+
+### Option 1: Web Interface (Recommended)
+
+Run the **browser-based Streamlit interface** for a visual experience:
+
+```bash
+streamlit run app.py
+```
+
+Then open your browser to `http://localhost:8501`
+
+**Features:**
+- 🖥️ Visual interface with buttons and forms
+- 📊 Real-time system status and IPC message count
+- 📜 Complete logs viewer showing kernel/IPC/service flow
+- 🎨 Organized tabs for file operations and device operations
+- 🔄 Reset system functionality
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for cloud deployment instructions (Streamlit Cloud, Render).
+
+### Option 2: Interactive CLI
+
+Run the **command-line interactive menu**:
+
+```bash
+python main.py
+```
 
 3. **Interact with the menu** - Choose from the following options:
    - **1. List files** - Display all available files

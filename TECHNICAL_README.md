@@ -751,11 +751,35 @@ This architecture is used in:
 
 ## Running the Simulation
 
+### Option 1: Web Interface (Recommended)
+
 ```bash
 # Navigate to project directory
 cd c:\Vacation-2\Hybrid-Kernel-Simulation
 
-# Run the simulation
+# Install dependencies (first time only)
+pip install -r requirements.txt
+
+# Run the Streamlit web app
+streamlit run app.py
+
+# Open browser to http://localhost:8501
+```
+
+**Web Interface Features:**
+- Visual dashboard with tabs for file and device operations
+- Real-time IPC message counter
+- Complete logs viewer with request/response details
+- Input validation and error handling
+- System reset functionality
+
+### Option 2: Interactive CLI
+
+```bash
+# Navigate to project directory
+cd c:\Vacation-2\Hybrid-Kernel-Simulation
+
+# Run the CLI simulation
 python main.py
 
 # The interactive menu will appear
