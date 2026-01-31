@@ -67,7 +67,46 @@ hybrid-kernel-simulation/
    python main.py
    ```
 
-3. Observe the output showing the complete request/response flow
+3. **Interact with the menu** - Choose from the following options:
+   - **1. List files** - Display all available files
+   - **2. Read file** - Read content from a specific file
+   - **3. Write file** - Create or update a file
+   - **4. Device status** - Check device status (all or specific)
+   - **5. Read device** - Read data from a device
+   - **6. Exit** - Exit the simulation
+
+## Interactive CLI Menu
+
+The simulation now features an **interactive menu-driven interface** that allows you to send live requests to the kernel:
+
+```
+MENU:
+  1. List files
+  2. Read file
+  3. Write file
+  4. Device status
+  5. Read device
+  6. Exit
+
+Enter your choice (1-6):
+```
+
+### Example Interaction
+
+```
+Enter your choice (1-6): 1
+[User] Requesting file list
+[Kernel] Received request
+[IPC] Message #1: Kernel -> FILEService
+[FileService] Processing LIST request
+[User] Available files: readme.txt, data.txt, config.txt
+
+Enter your choice (1-6): 2
+Enter filename to read: readme.txt
+[User] Requesting to read file: readme.txt
+[Kernel] Routing request to FILE service
+[User] File content: Welcome to the Hybrid Kernel Simulation!
+```
 
 ## Expected Output
 
@@ -78,17 +117,20 @@ The simulation will display:
    - Kernel initialization
    - Service registration
 
-2. **Request Flow Demonstration**
-   - File system operations (list, read, write)
-   - Device driver operations (read, status check)
+2. **Interactive Menu**
+   - User-driven request flow
+   - Live file system operations (list, read, write)
+   - Live device driver operations (read, status check)
    - Complete message flow for each request
 
-3. **Summary Statistics**
+3. **Summary Statistics** (on exit)
    - Total IPC messages exchanged
    - Services utilized
    - Architecture features demonstrated
 
-### Sample Output Flow
+### Sample Message Flow
+
+When you select an option from the interactive menu, you'll see the complete message flow:
 
 ```
 [User] Sending request

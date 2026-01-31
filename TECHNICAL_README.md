@@ -302,12 +302,31 @@ class UserProcess:
     def list_files()
     def read_device(device_name)
     def check_device_status(device_name)
+    
+    def run_interactive_cli()
+        # NEW: Interactive menu-driven interface
+        # Displays menu with 6 options
+        # Prompts for user input
+        # Converts choices into kernel requests
 ```
+
+**Interactive CLI Menu:**
+The `run_interactive_cli()` method provides a looped menu interface:
+- **Option 1:** List files
+- **Option 2:** Read file (prompts for filename)
+- **Option 3:** Write file (prompts for filename and content)
+- **Option 4:** Device status (optional device name)
+- **Option 5:** Read device (prompts for device name)
+- **Option 6:** Exit
 
 **Example Usage:**
 ```python
 user = UserProcess(kernel, ipc)
-user.read_file("readme.txt")  # Internally creates proper request message
+# Old way (scripted):
+user.read_file("readme.txt")
+
+# New way (interactive):
+user.run_interactive_cli()  # Starts interactive menu
 ```
 
 ---
@@ -337,17 +356,17 @@ def main():
     # 5. Create User Process
     user = UserProcess(kernel, ipc)
     
-    # 6. Demonstrate Operations
-    user.list_files()
-    user.read_file("readme.txt")
-    user.write_file("newfile.txt", "content")
-    user.read_device("disk")
-    user.check_device_status()
+    # 6. Run Interactive CLI (NEW)
+    user.run_interactive_cli()  # User-driven interactive mode
     
-    # 7. Display Statistics
+    # 7. Display Statistics (on exit)
     stats = ipc.get_stats()
     print(f"Total messages: {stats['total_messages']}")
 ```
+
+**Change from Previous Version:**
+- **Before:** Scripted demo with hardcoded operations
+- **After:** Interactive menu where users send live requests
 
 ---
 
@@ -630,8 +649,16 @@ python main.py
 
 ### ✅ User Interface (CLI)
 
-**Command-Line Interface:**
+**Interactive Command-Line Interface:**
 - Simple execution: `python main.py`
+- **Menu-driven interaction** with 6 options:
+  1. List files
+  2. Read file (with filename prompt)
+  3. Write file (with filename and content prompts)
+  4. Device status (with optional device name prompt)
+  5. Read device (with device name prompt)
+  6. Exit
+- Input validation for required fields
 - Clear, formatted output with headers
 - Color-coded component labels ([User], [Kernel], [IPC], etc.)
 - Progress indicators and section separators
@@ -641,6 +668,7 @@ python main.py
 - Real-time execution flow display
 - Message-by-message IPC logging
 - Request/response visualization
+- User-driven interactive requests
 - Final statistics summary
 
 ### ✅ Test Cases and Validation Procedures
@@ -730,8 +758,9 @@ cd c:\Vacation-2\Hybrid-Kernel-Simulation
 # Run the simulation
 python main.py
 
-# Expected runtime: ~1 second
-# Expected output: ~200 lines showing complete execution flow
+# The interactive menu will appear
+# Choose options 1-6 to send requests to the kernel
+# Select option 6 to exit and view statistics
 ```
 
 ---
