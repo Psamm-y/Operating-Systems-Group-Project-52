@@ -71,7 +71,7 @@ def send_request(request):
 def main():
     st.set_page_config(
         page_title="Hybrid Kernel Simulation",
-        page_icon="🖥️",
+        page_icon="",
         layout="wide"
     )
     
@@ -79,31 +79,31 @@ def main():
     initialize_system()
     
     # Header
-    st.title("🖥️ Hybrid Kernel Operating System Simulation")
+    st.title(" Hybrid Kernel Operating System Simulation")
     st.markdown("**Interactive web-based interface for kernel-service communication**")
     st.divider()
     
     # Sidebar for system info
     with st.sidebar:
-        st.header("📊 System Status")
+        st.header(" System Status")
         stats = st.session_state.ipc.get_stats()
         st.metric("Total IPC Messages", stats['total_messages'])
         
         services = st.session_state.kernel.get_registered_services()
         st.write("**Registered Services:**")
         for service in services:
-            st.write(f"✅ {service}")
+            st.write(f" {service}")
         
         st.divider()
         
-        if st.button("🔄 Reset System", use_container_width=True):
+        if st.button(" Reset System", use_container_width=True):
             # Clear session state to reset
             for key in list(st.session_state.keys()):
                 del st.session_state[key]
             st.rerun()
     
     # Main content area with tabs
-    tab1, tab2, tab3, tab4 = st.tabs(["📁 File Operations", "🔌 Device Operations", "📜 Logs", "ℹ️ About"])
+    tab1, tab2, tab3, tab4 = st.tabs(["File Operations", " Device Operations", "Logs", "About"])
     
     # Tab 1: File Operations
     with tab1:
@@ -113,7 +113,7 @@ def main():
         
         with col1:
             st.subheader("List Files")
-            if st.button("📋 List All Files", use_container_width=True):
+            if st.button(" List All Files", use_container_width=True):
                 request = st.session_state.ipc.create_message("FILE", "LIST")
                 response, output = send_request(request)
                 
@@ -121,14 +121,14 @@ def main():
                     files = response['data'].get('files', [])
                     st.success(f"Found {len(files)} files")
                     for file in files:
-                        st.write(f"📄 {file}")
+                        st.write(f" {file}")
                 else:
                     st.error(response.get('message', 'Unknown error'))
         
         with col2:
             st.subheader("Read File")
             read_filename = st.text_input("Filename to read:", key="read_file")
-            if st.button("📖 Read File", use_container_width=True):
+            if st.button(" Read File", use_container_width=True):
                 if read_filename:
                     request = st.session_state.ipc.create_message(
                         "FILE", 
@@ -150,7 +150,7 @@ def main():
             st.subheader("Write File")
             write_filename = st.text_input("Filename to write:", key="write_file")
             write_content = st.text_area("Content:", key="write_content")
-            if st.button("💾 Write File", use_container_width=True):
+            if st.button(" Write File", use_container_width=True):
                 if write_filename and write_content:
                     request = st.session_state.ipc.create_message(
                         "FILE",
@@ -178,7 +178,7 @@ def main():
                 "Device name (leave empty for all):", 
                 key="status_device"
             )
-            if st.button("📊 Check Status", use_container_width=True):
+            if st.button(" Check Status", use_container_width=True):
                 data = {"device": device_name} if device_name else {}
                 request = st.session_state.ipc.create_message(
                     "DRIVER",
@@ -202,7 +202,7 @@ def main():
         with col2:
             st.subheader("Read Device")
             read_device = st.text_input("Device name to read:", key="read_device")
-            if st.button("📥 Read Device", use_container_width=True):
+            if st.button(" Read Device", use_container_width=True):
                 if read_device:
                     request = st.session_state.ipc.create_message(
                         "DRIVER",
@@ -225,7 +225,7 @@ def main():
         st.header("System Logs")
         st.markdown("View the complete request/response flow with IPC messages")
         
-        if st.button("🗑️ Clear Logs"):
+        if st.button(" Clear Logs"):
             st.session_state.log_history = []
             st.rerun()
         
